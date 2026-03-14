@@ -9,6 +9,15 @@
   imports = [
     ./hardware-configuration.nix
   ];
+
+  hardware.graphics = {
+      enable = true;
+      extraPackages = [
+          pkgs.intel-media-driver
+          pkgs.libvdpau-va-gl
+          pkgs.intel-vaapi-driver
+      ];
+  };
   boot.loader.systemd-boot.enable = true;
 
   networking.hostName = "nxvoid";
