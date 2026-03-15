@@ -80,5 +80,11 @@
     "flakes"
   ];
 
+  services.xserver.xkb = {
+      layout = "us,es";
+      variant = "";
+      options = "grp:win_space_toggle";
+  };
+
   system.stateVersion = "25.11";
 }

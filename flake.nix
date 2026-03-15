@@ -16,18 +16,18 @@
       nixpkgs-unstable,
       ...
     }:
+    let
+      system = "x86_64-linux";
+      pkgs-unstable = import nixpkgs-unstable {
+        inherit system;
+        config.allowUnfree = false;
+      };
+
+    in
+
     {
       nixosConfigurations.nxvoid = nixpkgs.lib.nixosSystem {
-        specialArgs =
-          let
-            system = "x86_64-linux";
-          in
-          {
-            pkgs-unstable = import nixpkgs-unstable {
-              inherit system;
-              config.allowUnfree = false;
-            };
-          };
+        specialArgs = { inherit pkgs-unstable; };
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
@@ -37,6 +37,7 @@
               useUserPackages = true;
               users.nxus = import ./home.nix;
               backupFileExtension = "backup";
+              extraSpecialArgs = { inherit pkgs-unstable; };
             };
           }
         ];
