@@ -16,7 +16,7 @@ in
   programs.git.enable = true;
   home.stateVersion = "25.11";
   programs.zsh = {
-    enable = true;
+    enable = true; 
     enableCompletion = true;
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
@@ -30,8 +30,11 @@ in
     oh-my-zsh = {
       enable = true;
       plugins = [ "git" ];
-      theme = "robbyrussell";
+      theme = "wedisagree";
     };
+    initContent = ''
+        PROMPT=" $PROMPT"
+    '';
   };
   home.sessionVariables = {
     KITTY_ENABLE_WAYLAND = "1";
@@ -57,5 +60,42 @@ in
     pkgs.go
     pkgs.spotify
     pkgs.libnotify
+        pkgs.grim
+    pkgs.slurp
+    pkgs.wl-clipboard
+    pkgs.mako
+    pkgs.hyprlock
+    (pkgs.nnn.overrideAttrs (oldAttrs: {
+        makeFlags = (oldAttrs.makeFlas or []) ++ [
+            "O_NERD=1"
+            "PREFIX=$(out)"
+        ];
+        }))
+    pkgs.feh
+    pkgs.zoxide
+    pkgs.mpv-unwrapped
+    pkgs.zathura
+    pkgs.adwaita-icon-theme
+    pkgs.orchis-theme
+    pkgs.glib
+    pkgs.catppuccin-cursors.mochaMauve
   ];
+  gtk = {
+      enable = true;
+      theme = {
+          name = "Orchis-dark";
+          package = pkgs.orchis-theme;
+      };
+      iconTheme = {
+          name = "Adwaita";
+          package = pkgs.adwaita-icon-theme;
+      };
+  };
+  home.pointerCursor = {
+      x11.enable = true;
+      package = pkgs.catppuccin-cursors.mochaMauve; 
+      name = "catppuccin-mocha-mauve-cursors";
+      size = 16;
+  };
+  programs.zoxide.enable = true;
 }

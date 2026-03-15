@@ -51,11 +51,6 @@
     pkgs.wget
     pkgs.git
     pkgs.kitty
-    pkgs.grim
-    pkgs.slurp
-    pkgs.wl-clipboard
-    pkgs.mako
-    pkgs.hyprlock
   ];
   environment.sessionVariables = {
     GOPATH = "$HOME/go";
