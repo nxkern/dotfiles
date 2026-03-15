@@ -7,6 +7,7 @@ let
     nvim = "nvim";
     kitty = "kitty";
     sway = "sway";
+    mako = "mako";
   };
 in
 {
@@ -55,5 +56,6 @@ in
     pkgs.clang
     pkgs.go
     pkgs.spotify
+    pkgs.libnotify
   ];
 }
