@@ -13,7 +13,11 @@ in
 {
   home.username = "nxus";
   home.homeDirectory = "/home/nxus";
-  programs.git.enable = true;
+  programs.git = {
+      enable = true;
+      userName = "Nxus";
+      userEmail = "150361945+DumbNoxx@users.noreply.github.com";
+  };
   home.stateVersion = "25.11";
   programs.zsh = {
     enable = true; 
@@ -79,6 +83,8 @@ in
     pkgs.orchis-theme
     pkgs.glib
     pkgs.catppuccin-cursors.mochaMauve
+    pkgs.unzip
+    pkgs.fastfetch
   ];
   gtk = {
       enable = true;
