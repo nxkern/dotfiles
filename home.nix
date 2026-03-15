@@ -41,6 +41,11 @@ in
     recursive = true;
   }) configs;
 
+  xdg.userDirs = {
+      enable = true;
+      createDirectories = true;
+  };
+
   home.packages = [
     pkgs.neovim
     pkgs.ripgrep
