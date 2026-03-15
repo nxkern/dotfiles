@@ -3,7 +3,7 @@
 	url = https://github.com/DumbNoxx/config-nvim.git
 [submodule "config-nvim"]
 	path = config-nvim
-	url = https://github.com/DumbNoxx/config-nvim.git
+	url = git@github.com:DumbNoxx/config-nvim.git
 [submodule "config/kitty"]
 	path = config/kitty
 	url = https://codeberg.org/Root-nxus/kitty.git
