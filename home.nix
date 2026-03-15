@@ -15,8 +15,11 @@ in
   home.homeDirectory = "/home/nxus";
   programs.git = {
       enable = true;
-      userName = "Nxus";
-      userEmail = "150361945+DumbNoxx@users.noreply.github.com";
+      settings = {
+       user.name = "Nxus";
+       user.email = "kevinmarcano0921@gmail.com";
+
+      };
   };
   home.stateVersion = "25.11";
   programs.zsh = {
