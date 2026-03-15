@@ -6,3 +6,6 @@ result-*
 # Ignore automatically generated direnv output
 .direnv
 
+# Ignore hardware-config
+hardware-configuration.nix
+
