@@ -7,3 +7,6 @@
 [submodule "config/kitty"]
 	path = config/kitty
 	url = https://codeberg.org/Root-nxus/kitty.git
+[submodule "config/sway"]
+	path = config/sway
+	url = https://codeberg.org/Root-nxus/sway.git
