@@ -17,7 +17,7 @@ in
       enable = true;
       settings = {
        user.name = "Nxus";
-       user.email = "kevinmarcano0921@gmail.com";
+       user.email = "150361945+DumbNoxx@users.noreply.github.com";
 
       };
   };
