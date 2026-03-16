@@ -5,7 +5,6 @@
     settings = {
       user.name = "Nxus";
       user.email = "nxusdev@protonmail.com";
-
     };
   };
 
