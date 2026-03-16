@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./modules/default.nix
+    ./modules
   ];
   home.username = "nxus";
   home.homeDirectory = "/home/nxus";
