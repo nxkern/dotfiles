@@ -11,10 +11,6 @@ an elitist, no-rust-fanboy nixos configuration.
 ---
 
 no bloat, just clean proofs. 
-
-```text
-                                          
-                                          
                                           
             ..::-:::.                     
          :+*#########*=.                  
@@ -41,9 +37,3 @@ no bloat, just clean proofs.
           --:::::::::::--                 
            :---:-----=-.                  
               .:     ..                   
-                                          
-                                          
-                                                  
-                                                  
-
-```
