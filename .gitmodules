@@ -13,3 +13,6 @@
 [submodule "config/mako"]
 	path = config/mako
 	url = https://codeberg.org/Root-nxus/mako.git
+[submodule "config/swaylock"]
+	path = config/swaylock
+	url = https://codeberg.org/Root-nxus/swaylock.git

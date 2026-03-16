@@ -99,5 +99,7 @@
       options = "grp:win_space_toggle";
   };
 
+documentation.man.enable = true;
+documentation.dev.enable = true;
   system.stateVersion = "25.11";
 }

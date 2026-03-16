@@ -14,5 +14,6 @@
     ./zoxide.nix
     ./appearance.nix
     ./firefox.nix
+    ./swaylock.nix
   ];
 }

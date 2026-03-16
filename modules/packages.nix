@@ -15,7 +15,6 @@
     pkgs.slurp
     pkgs.wl-clipboard
     pkgs.mako
-    pkgs.hyprlock
     (pkgs.nnn.overrideAttrs (oldAttrs: {
       makeFlags = (oldAttrs.makeFlas or [ ]) ++ [
         "O_NERD=1"
@@ -35,5 +34,6 @@
     pkgs.go-task
     pkgs-unstable.wooz
     pkgs.easyeffects
+    pkgs.swaylock-effects
   ];
 }
