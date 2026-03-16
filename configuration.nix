@@ -56,6 +56,7 @@
     pkgs.wget
     pkgs.git
     pkgs.kitty
+    pkgs.pavucontrol
   ];
   environment.sessionVariables = {
     GOPATH = "$HOME/go";
@@ -72,9 +73,21 @@
     enable = true;
     wrapperFeatures.gtk = true;
   };
-  fonts.packages = with pkgs; [
-    maple-mono.NL-NF-unhinted
+  fonts.packages = [
+    pkgs.maple-mono.NL-NF-unhinted
+    pkgs.noto-fonts
+    pkgs.noto-fonts-cjk-sans
+    pkgs.symbola
+    pkgs.noto-fonts-color-emoji
   ];
+  fonts.fontconfig = {
+      enable = true;
+      defaultFonts = {
+          monospace = [ "Maple Mono NL NF" "Noto Sans Symbols" "Symbola" ];
+          sansSerif = [ "Maple Mono NL NF" "Noto Sans" "Symbola" ];
+          serif = [ "Maple Mono NL NF" "Noto Serif" "Symbola" ];
+      };
+  };
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
