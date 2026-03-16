@@ -1,0 +1,39 @@
+{ pkgs, pkgs-unstable, ... }:
+
+{
+  home.packages = [
+    pkgs.neovim
+    pkgs.ripgrep
+    pkgs.nil
+    pkgs.nixpkgs-fmt
+    pkgs.nodejs
+    pkgs.gcc
+    pkgs.go
+    pkgs.spotify
+    pkgs.libnotify
+    pkgs.grim
+    pkgs.slurp
+    pkgs.wl-clipboard
+    pkgs.mako
+    pkgs.hyprlock
+    (pkgs.nnn.overrideAttrs (oldAttrs: {
+      makeFlags = (oldAttrs.makeFlas or [ ]) ++ [
+        "O_NERD=1"
+        "PREFIX=$(out)"
+      ];
+    }))
+    pkgs.feh
+    pkgs.zoxide
+    pkgs.mpv-unwrapped
+    pkgs.zathura
+    pkgs.adwaita-icon-theme
+    pkgs.orchis-theme
+    pkgs.glib
+    pkgs.catppuccin-cursors.mochaMauve
+    pkgs.unzip
+    pkgs.fastfetch
+    pkgs.go-task
+    pkgs-unstable.wooz
+    pkgs.easyeffects
+  ];
+}
