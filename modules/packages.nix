@@ -6,7 +6,6 @@
     pkgs.ripgrep
     pkgs.nil
     pkgs.nixpkgs-fmt
-    pkgs.nodejs
     pkgs.gcc
     pkgs.go
     pkgs.spotify
@@ -31,9 +30,9 @@
     pkgs.catppuccin-cursors.mochaMauve
     pkgs.unzip
     pkgs.fastfetch
-    pkgs.go-task
     pkgs-unstable.wooz
     pkgs.easyeffects
     pkgs.swaylock-effects
+    pkgs.obsidian
   ];
 }
