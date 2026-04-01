@@ -11,12 +11,12 @@
   ];
 
   hardware.graphics = {
-      enable = true;
-      extraPackages = [
-          pkgs.intel-media-driver
-          pkgs.libvdpau-va-gl
-          pkgs.intel-vaapi-driver
-      ];
+    enable = true;
+    extraPackages = [
+      pkgs.intel-media-driver
+      pkgs.libvdpau-va-gl
+      pkgs.intel-vaapi-driver
+    ];
   };
   boot.loader.grub.enable = true;
   boot.loader.grub.efiSupport = true;
@@ -41,7 +41,7 @@
 
   users.users.nxus = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "wheel" "libvirtd" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
@@ -57,7 +57,18 @@
     pkgs.git
     pkgs.kitty
     pkgs.pavucontrol
+    pkgs.qemu
+    pkgs.direnv
   ];
+  virtualisation.libvirtd = {
+    enable = true;
+  };
+  programs.virt-manager = {
+    enable = true;
+  };
+  programs.direnv = {
+      enable = true;
+  };
   environment.sessionVariables = {
     GOPATH = "$HOME/go";
     PATH = [ "$HOME/go/bin" ];
@@ -81,12 +92,24 @@
     pkgs.noto-fonts-color-emoji
   ];
   fonts.fontconfig = {
-      enable = true;
-      defaultFonts = {
-          monospace = [ "Maple Mono NL NF" "Noto Sans Symbols" "Symbola" ];
-          sansSerif = [ "Maple Mono NL NF" "Noto Sans" "Symbola" ];
-          serif = [ "Maple Mono NL NF" "Noto Serif" "Symbola" ];
-      };
+    enable = true;
+    defaultFonts = {
+      monospace = [
+        "Maple Mono NL NF"
+        "Noto Sans Symbols"
+        "Symbola"
+      ];
+      sansSerif = [
+        "Maple Mono NL NF"
+        "Noto Sans"
+        "Symbola"
+      ];
+      serif = [
+        "Maple Mono NL NF"
+        "Noto Serif"
+        "Symbola"
+      ];
+    };
   };
   nix.settings.experimental-features = [
     "nix-command"
@@ -94,12 +117,12 @@
   ];
 
   services.xserver.xkb = {
-      layout = "us,es";
-      variant = "";
-      options = "grp:win_space_toggle";
+    layout = "us,es";
+    variant = "";
+    options = "grp:win_space_toggle";
   };
 
-documentation.man.enable = true;
-documentation.dev.enable = true;
+  documentation.man.enable = true;
+  documentation.dev.enable = true;
   system.stateVersion = "25.11";
 }
