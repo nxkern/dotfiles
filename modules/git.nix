@@ -5,8 +5,6 @@
     settings = {
       user.name = "Nxus";
       user.email = "nxusdev@protonmail.com";
-    };
-    extraConfig = {
       gpg = {
         format = "ssh";
       };
@@ -17,8 +15,9 @@
         program = "ssh-keygen";
       };
       user = {
-        signingkey = "~/.ssh/git_signing.pub";
+        signingkey = "~/.ssh/id_ed25519.pub";
       };
+
     };
   };
 

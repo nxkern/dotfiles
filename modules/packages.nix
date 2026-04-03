@@ -2,7 +2,7 @@
 
 {
   home.packages = [
-    pkgs.neovim
+    pkgs-unstable.neovim
     pkgs.ripgrep
     pkgs.nil
     pkgs.nixpkgs-fmt
