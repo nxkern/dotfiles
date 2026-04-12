@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 
@@ -115,6 +116,7 @@
     "nix-command"
     "flakes"
   ];
+  nix.package = pkgs-unstable.nix;
 
   services.xserver.xkb = {
     layout = "us,es";
