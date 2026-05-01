@@ -42,7 +42,10 @@
 
   users.users.nxus = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "libvirtd" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel"
+      "libvirtd"
+    ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
@@ -60,15 +63,25 @@
     pkgs.pavucontrol
     pkgs.qemu
     pkgs.direnv
+    pkgs.dive
+    pkgs.podman-tui
+    pkgs.podman-compose
   ];
-  virtualisation.libvirtd = {
-    enable = true;
+  virtualisation = {
+    libvirtd = {
+      enable = true;
+    };
+    podman = {
+        enable = true;
+        dockerCompat = true;
+        defaultNetwork.settings.dns_enabled = true;
+    };
   };
   programs.virt-manager = {
     enable = true;
   };
   programs.direnv = {
-      enable = true;
+    enable = true;
   };
   environment.sessionVariables = {
     GOPATH = "$HOME/go";

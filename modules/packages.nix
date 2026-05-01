@@ -34,5 +34,6 @@
     pkgs.easyeffects
     pkgs.swaylock-effects
     pkgs.obsidian
+    pkgs.catimg
   ];
 }
