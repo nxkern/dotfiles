@@ -35,5 +35,6 @@
     pkgs.swaylock-effects
     pkgs.obsidian
     pkgs.catimg
+    pkgs.gotop
   ];
 }
