@@ -36,5 +36,7 @@
     pkgs.obsidian
     pkgs.catimg
     pkgs.gotop
+    pkgs.opencode
+    pkgs.fuzzel
   ];
 }
