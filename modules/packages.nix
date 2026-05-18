@@ -29,7 +29,6 @@
     pkgs.glib
     pkgs.catppuccin-cursors.mochaMauve
     pkgs.unzip
-    pkgs.fastfetch
     pkgs-unstable.wooz
     pkgs.easyeffects
     pkgs.swaylock-effects
@@ -38,5 +37,6 @@
     pkgs.gotop
     pkgs.opencode
     pkgs.fuzzel
+    pkgs.wf-recorder
   ];
 }
