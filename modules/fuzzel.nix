@@ -6,8 +6,8 @@
       main = {
         terminal = "${pkgs.kitty}/bin/kitty -e";
         font = "Maple Mono NL NF:size=10";
-        prompt = " ";
-        fileds = "filename,name,generic,exec";
+        prompt = "\"  \"";
+        fiels = "filename,name,generic,exec";
         layer = "overlay";
       };
       colors = {
