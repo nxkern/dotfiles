@@ -36,7 +36,6 @@
     pkgs.catimg
     pkgs.gotop
     pkgs.opencode
-    pkgs.fuzzel
     pkgs.wf-recorder
   ];
 }

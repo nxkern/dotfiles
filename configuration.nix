@@ -28,7 +28,22 @@
 
   networking.hostName = "nxvoid";
 
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+      enable = true;
+      wifi.powersave = false;
+      dispatcherScripts = [
+        {
+            source = pkgs.writeText "fix-homelab-arp" ''
+              #!/bin/sh
+              IFACE=$1
+              ACTION=$2
+              if [ "$IFACE" = "wlp2s0" ] && [ "$ACTION" = "up" ]; then
+                ${pkgs.iproute2}/bin/ip neighbor replace 192.168.11.41 lladdr a4:c4:94:f0:bb:8a dev wlp2s0 nud permanent
+              fi
+            '';
+        }
+      ];
+  };
 
   time.timeZone = "America/Caracas";
   # services.xserver.enable = true;
