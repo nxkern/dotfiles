@@ -15,7 +15,7 @@
     ./appearance.nix
     ./firefox.nix
     ./swaylock.nix
-    ./obs.nix
     ./fuzzel.nix
+    ./sops.nix
   ];
 }

@@ -1,0 +1,8 @@
+keys:
+  - &nxus age16p6ptdp9a7sqnsw930p6rmax4dya9krnxg2wrzryhrap9cg8y34qtte7ag
+
+creation_rules:
+  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+    key_groups:
+      - age:
+          - *nxus

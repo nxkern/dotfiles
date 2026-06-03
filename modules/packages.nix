@@ -37,5 +37,8 @@
     pkgs.gotop
     pkgs.opencode
     pkgs.wf-recorder
+    pkgs.calcurse
+    pkgs.sops
+    pkgs.ssh-to-age
   ];
 }

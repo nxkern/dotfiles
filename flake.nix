@@ -7,6 +7,10 @@
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+        url = "github:Mic92/sops-nix";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs =
     inputs@{
@@ -14,6 +18,7 @@
       nixpkgs,
       home-manager,
       nixpkgs-unstable,
+      sops-nix,
       ...
     }:
     let
@@ -27,7 +32,7 @@
 
     {
       nixosConfigurations.nxvoid = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit pkgs-unstable; };
+        specialArgs = { inherit pkgs-unstable sops-nix;};
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
@@ -37,7 +42,7 @@
               useUserPackages = true;
               users.nxus = import ./home.nix;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable; };
+              extraSpecialArgs = { inherit pkgs-unstable sops-nix; };
             };
           }
         ];

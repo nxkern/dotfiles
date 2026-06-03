@@ -3,12 +3,14 @@
   lib,
   pkgs,
   pkgs-unstable,
+  sops-nix,
   ...
 }:
 
 {
   imports = [
     ./hardware-configuration.nix
+    sops-nix.nixosModules.sops
   ];
 
   hardware.graphics = {
@@ -28,21 +30,28 @@
 
   networking.hostName = "nxvoid";
 
+  sops = {
+    defaultSopsFile = ./secrets/secrets.yaml;
+    age.keyFile = "home/nxus/.config/sops/age/keys.txt";
+    secrets.memos_api = { };
+    secrets.mac_homelab = { };
+    secrets.ip_homelab = { };
+  };
   networking.networkmanager = {
-      enable = true;
-      wifi.powersave = false;
-      dispatcherScripts = [
-        {
-            source = pkgs.writeText "fix-homelab-arp" ''
-              #!/bin/sh
-              IFACE=$1
-              ACTION=$2
-              if [ "$IFACE" = "wlp2s0" ] && [ "$ACTION" = "up" ]; then
-                ${pkgs.iproute2}/bin/ip neighbor replace 192.168.11.41 lladdr a4:c4:94:f0:bb:8a dev wlp2s0 nud permanent
-              fi
-            '';
-        }
-      ];
+    enable = true;
+    wifi.powersave = false;
+    dispatcherScripts = [
+      {
+        source = pkgs.writeText "fix-homelab-arp" ''
+          #!/bin/sh
+          IFACE=$1
+          ACTION=$2
+          if [ "$IFACE" = "wlp2s0" ] && [ "$ACTION" = "up" ]; then
+            ${pkgs.iproute2}/bin/ip neighbor replace $(cat ${config.sops.secrets.ip_homelab.path}) lladdr $(cat ${config.sops.secrets.mac_homelab.path})  dev wlp2s0 nud permanent
+          fi
+        '';
+      }
+    ];
   };
 
   time.timeZone = "America/Caracas";
@@ -87,9 +96,9 @@
       enable = true;
     };
     podman = {
-        enable = true;
-        dockerCompat = true;
-        defaultNetwork.settings.dns_enabled = true;
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
     };
   };
   programs.virt-manager = {

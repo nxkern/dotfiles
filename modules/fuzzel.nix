@@ -7,7 +7,7 @@
         terminal = "${pkgs.kitty}/bin/kitty -e";
         font = "Maple Mono NL NF:size=10";
         prompt = "\"  \"";
-        fiels = "filename,name,generic,exec";
+        fields = "filename,name,generic,exec";
         layer = "overlay";
       };
       colors = {

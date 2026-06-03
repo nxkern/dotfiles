@@ -9,7 +9,7 @@ TEMP_FILE="$VIDEOS_DIR/recording_temporal.mp4"
 
 if pkill -x "wf-recorder"; then
     if [ -f "$TEMP_FILE" ]; then
-        VIDEO_FILE=""$VIDEOS_DIR/recording_$(date +%Y%m%d_%H%M%S).mp4""
+        VIDEO_FILE="$VIDEOS_DIR/recording_$(date +%Y%m%d_%H%M%S).mp4"
         mv "$TEMP_FILE" "$VIDEO_FILE"
         notify-send -a "wf-recorder" "Recorder" "Video save in $(basename $VIDEO_FILE)"
     else
