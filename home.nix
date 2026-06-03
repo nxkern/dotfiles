@@ -9,7 +9,7 @@
   imports = [
     sops-nix.homeManagerModules.sops
     ./modules
-    ./scripts/scripts.nix
+    ./scripts
   ];
   home.username = "nxus";
   home.homeDirectory = "/home/nxus";
