@@ -1,7 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
-    ./go/scriptsGo.nix
+    ./go/scripts.nix
     ./bash/scripts.nix
   ];
 }
