@@ -11,6 +11,7 @@
       name = "Adwaita";
       package = pkgs.adwaita-icon-theme;
     };
+    gtk4.theme = null;
   };
   home.pointerCursor = {
     x11.enable = true;

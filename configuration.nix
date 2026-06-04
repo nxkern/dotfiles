@@ -27,12 +27,13 @@
   boot.loader.efi.efiSysMountPoint = "/boot";
   boot.loader.grub.device = "nodev";
   boot.loader.grub.useOSProber = true;
+  boot.kernelPackages = pkgs-unstable.linuxPackages_latest;
 
   networking.hostName = "nxvoid";
 
   sops = {
     defaultSopsFile = ./secrets/secrets.yaml;
-    age.keyFile = "home/nxus/.config/sops/age/keys.txt";
+    age.keyFile = "/home/nxus/.config/sops/age/keys.txt";
     secrets.memos_api = { };
     secrets.mac_homelab = { };
     secrets.ip_homelab = { };

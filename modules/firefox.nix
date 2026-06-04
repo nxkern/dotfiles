@@ -1,4 +1,4 @@
-{ ... }:
+{ config,... }:
 
 {
   programs.firefox = {
@@ -23,6 +23,7 @@
           "Maple Mono NL NF, Noto Color Emoji, Twemoji Mozilla, Symbola, Noto Sans Symbols";
       };
     };
+    configPath = "${config.xdg.configHome}/mozilla/firefox";
   };
 
 }
