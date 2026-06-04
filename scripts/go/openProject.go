@@ -80,11 +80,10 @@ func main() {
 	cmd.Stdout = &out
 	err := cmd.Run()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "error fuzzel terminated: [%v]", err)
+		return 
 	}
 	selected := strings.TrimSpace(out.String())
 	if selected == "" {
-		fmt.Println("No se seleccionó ningún proyecto.")
 		return
 	}
 
