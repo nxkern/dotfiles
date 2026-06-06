@@ -47,8 +47,12 @@
           #!/bin/sh
           IFACE=$1
           ACTION=$2
-          if [ "$IFACE" = "wlp2s0" ] && [ "$ACTION" = "up" ]; then
-            ${pkgs.iproute2}/bin/ip neighbor replace $(cat ${config.sops.secrets.ip_homelab.path}) lladdr $(cat ${config.sops.secrets.mac_homelab.path})  dev wlp2s0 nud permanent
+          echo "NM-ARP-Fix: Interface $IFACE run action $ACTION" | logger -t nm-dispatcher-arp
+          if [ "$IFACE" = "wlp2s0" ] && { [ "$ACTION" = "up" ] || [ "$ACTION" = "connectivity-change" ]; }; then
+            IP=$(cat ${config.sops.secrets.ip_homelab.path})
+            MAC=$(cat ${config.sops.secrets.mac_homelab.path})
+            echo "NM-ARP-Fix: Exec static ARP ($IP -> $MAC)" | logger -t nm-dispatcher-arp
+            ${pkgs.iproute2}/bin/ip neighbor replace "$IP" lladdr "$MAC"  dev wlp2s0 nud permanent
           fi
         '';
       }
