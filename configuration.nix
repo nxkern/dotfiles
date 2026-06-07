@@ -120,7 +120,14 @@
   programs.zsh.interactiveShellInit = ''
     export PATH="$PATH:$HOME/go/bin"
   '';
-  nixpkgs.config.allowUnfree = true;
+
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "spotify"
+      "obsidian"
+      "symbola"
+    ];
 
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {

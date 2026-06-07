@@ -16,7 +16,7 @@ VISIBILITY=$(printf "Private\nPublic" | fuzzel -d -p "Visibility: "); check_canc
 
 BODY="$DESCRIPTION #$TAG"
 
-RESP=$(curl -s -k -X POST "https://memos.lan/api/v1/memos" \
+RESP=$(curl -s -k -X POST "https://memos.nxusdevhome.duckdns.org/api/v1/memos" \
     -H "Authorization: Bearer $TOKEN" \
     -H "Content-Type: application/json" \
     -d "{\"content\": \"$BODY\", \"visibility\": \"$VISIBILITY\" }" 2>&1)
