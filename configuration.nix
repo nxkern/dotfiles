@@ -29,7 +29,10 @@
   boot.loader.grub.useOSProber = true;
   boot.kernelPackages = pkgs-unstable.linuxPackages_latest;
 
-  networking.hostName = "nxvoid";
+  networking = {
+    hostName = "nxvoid";
+    firewall.allowedTCPPorts = [ 3000 ];
+  };
 
   sops = {
     defaultSopsFile = ./secrets/secrets.yaml;
