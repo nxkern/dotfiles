@@ -32,6 +32,7 @@
   networking = {
     hostName = "nxvoid";
     firewall.allowedTCPPorts = [ 3000 ];
+    firewall.checkReversePath = false;
   };
 
   sops = {
@@ -130,8 +131,8 @@
       "spotify"
       "obsidian"
       "symbola"
+      "discord"
     ];
-
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {
     enable = true;

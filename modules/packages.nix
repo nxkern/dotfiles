@@ -40,5 +40,6 @@
     pkgs.calcurse
     pkgs.sops
     pkgs.ssh-to-age
+    pkgs-unstable.discord
   ];
 }

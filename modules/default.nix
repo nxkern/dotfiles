@@ -17,5 +17,6 @@
     ./swaylock.nix
     ./fuzzel.nix
     ./sops.nix
+    ./waybar.nix
   ];
 }
