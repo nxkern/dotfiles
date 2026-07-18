@@ -10,7 +10,7 @@
         "cpu"
         "sway/language"
         "clock"
-
+        "network"
       ];
       clock = {
         interval = 60;
@@ -40,6 +40,18 @@
           };
         };
       };
+      network = {
+          interface = "wlp2s0";
+          format = "{ifname}";
+          format-wifi = "{essid} ({signalStrength}%) ";
+          format-ethernet = "{ifname} ";
+          format-disconnected = "";
+          tooltip-format = "{ifname}";
+          tooltip-format-wifi = "{essid} ({signalStrength}%) ";
+          tooltip-format-ethernet = "{ifname} ";
+          tooltip-format-disconnected = "Disconnected";
+          max-length = 50;
+      };
       cpu = {
         interval = 10;
         format = "{}% ";
@@ -53,7 +65,7 @@
     style = ''
       * { font-family: sans-serif;
         font-size: 11px; }
-        #clock, #cpu, #language {
+        #clock, #cpu, #language, #network {
             margin: 0 10px;
         }
         #waybar { background: #1a1b26; color: #ffffff; }
