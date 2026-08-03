@@ -8,6 +8,8 @@ TOKEN_FILE="$HOME/.config/sops-nix/secrets/memos_api"
 ERROR_DIR="$HOME/Documents/error-memos"
 ERROR_FILE="$ERROR_DIR/$(date +%Y%m%d_%H%M%S).txt"
 
+export GPG_TTY=$(tty)
+
 TOKEN=$(cat "$TOKEN_FILE")
 
 DESCRIPTION=$(echo "" | fuzzel -d -p "Description Memo: "); check_cancel "$DESCRIPTION"
