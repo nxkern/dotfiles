@@ -7,7 +7,7 @@
     pkgs.nil
     pkgs.nixpkgs-fmt
     pkgs.gcc
-    pkgs.go
+    pkgs-unstable.go
     pkgs.spotify
     pkgs.libnotify
     pkgs.grim
@@ -41,5 +41,6 @@
     pkgs.sops
     pkgs.ssh-to-age
     pkgs-unstable.discord
+    pkgs.networkmanager_dmenu
   ];
 }

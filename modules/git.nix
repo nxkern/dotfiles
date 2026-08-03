@@ -1,24 +1,26 @@
-{ ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   programs.git = {
     enable = true;
     settings = {
       user.name = "Nxus";
       user.email = "nxusdev@protonmail.com";
-      gpg = {
-        format = "ssh";
-      };
-      commit = {
-        gpgsign = true;
-      };
-      "gpg \"ssh\"" = {
-        program = "ssh-keygen";
-      };
-      user = {
-        signingkey = "~/.ssh/id_ed25519.pub";
-      };
-
+    };
+    signing = {
+      format = "openpgp";
+      signByDefault = true;
     };
   };
 
+  home.activation.writeGitSigningKey = lib.hm.dag.entryAfter [ "sops-nix" ] ''
+    key="$(cat "${config.sops.secrets.GPG_SIGNING_KEY.path}")"
+    if [ -n "$key" ]; then 
+        run ${pkgs.git}/bin/git config --file "${config.home.homeDirectory}/.gitconfig" user.signingKey "$key"
+    fi
+  '';
 }

@@ -41,6 +41,14 @@
     secrets.memos_api = { };
     secrets.mac_homelab = { };
     secrets.ip_homelab = { };
+
+    secrets.cf_access_client_id = {
+      owner = config.users.users.nxus.name;
+    };
+
+    secrets.cf_access_client_secret = {
+      owner = config.users.users.nxus.name;
+    };
   };
   networking.networkmanager = {
     enable = true;
@@ -99,6 +107,7 @@
     pkgs.dive
     pkgs.podman-tui
     pkgs.podman-compose
+    pkgs.cloudflared
   ];
   virtualisation = {
     libvirtd = {

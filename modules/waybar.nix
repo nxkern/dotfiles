@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 {
   programs.waybar = {
     enable = true;
@@ -7,11 +7,21 @@
       position = "top";
       modules-left = [ "sway/workspaces" ];
       modules-right = [
+        "custom/spotify"
         "cpu"
         "sway/language"
         "clock"
         "network"
       ];
+      "custom/spotify" = {
+        format = " {}";
+        max-length = 40;
+        interval = 2;
+        exec = "${pkgs.playerctl}/bin/playerctl -p spotify metadata --format '{{artist}} - {{title}}' 2>/dev/null";
+        on-click = "${pkgs.playerctl}/bin/playerctl -p spotify play-pause";
+        on-scroll-up = "${pkgs.playerctl}/bin/playerctl -p spotify next";
+        on-scroll-down = "${pkgs.playerctl}/bin/playerctl -p spotify previous";
+      };
       clock = {
         interval = 60;
         format = "{:%H:%M}";
@@ -41,16 +51,17 @@
         };
       };
       network = {
-          interface = "wlp2s0";
-          format = "{ifname}";
-          format-wifi = "{essid} ({signalStrength}%) ";
-          format-ethernet = "{ifname} ";
-          format-disconnected = "";
-          tooltip-format = "{ifname}";
-          tooltip-format-wifi = "{essid} ({signalStrength}%) ";
-          tooltip-format-ethernet = "{ifname} ";
-          tooltip-format-disconnected = "Disconnected";
-          max-length = 50;
+        interface = "wlp2s0";
+        on-click = "networkmanager_dmenu -dmenu 'fuzzel --dmenu'";
+        format = "{ifname}";
+        format-wifi = "{essid} ({signalStrength}%) ";
+        format-ethernet = "{ifname} ";
+        format-disconnected = "";
+        tooltip-format = "{ifname}";
+        tooltip-format-wifi = "{essid} ({signalStrength}%) ";
+        tooltip-format-ethernet = "{ifname} ";
+        tooltip-format-disconnected = "Disconnected";
+        max-length = 50;
       };
       cpu = {
         interval = 10;
@@ -65,10 +76,14 @@
     style = ''
       * { font-family: sans-serif;
         font-size: 11px; }
-        #clock, #cpu, #language, #network {
+        #clock, #cpu, #language, #network, #custom-spotify {
             margin: 0 10px;
         }
         #waybar { background: #1a1b26; color: #ffffff; }
+
+        #custom-spotify {
+            color: #1DB954;
+        }
 
         #workspaces button{
             background: transparent;

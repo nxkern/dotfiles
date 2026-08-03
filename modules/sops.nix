@@ -13,6 +13,7 @@
       ip_homelab = { };
       server_websocket = { };
       validate_websocket = { };
+      GPG_SIGNING_KEY = { };
     };
   };
 }

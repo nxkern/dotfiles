@@ -18,5 +18,6 @@
     ./fuzzel.nix
     ./sops.nix
     ./waybar.nix
+    ./gnupg.nix
   ];
 }
