@@ -24,7 +24,7 @@ var listIgnore = []string{
 	".local",
 	"go/pkg",
 	"node_modules",
-	".cachet",
+	".cache",
 	".git",
 }
 
@@ -33,7 +33,8 @@ func (prj *projectsData) Read() error {
 	if err != nil {
 		return fmt.Errorf("error get home: [%v]", err)
 	}
-	if err := filepath.WalkDir(home, func(path string, d fs.DirEntry, err error) error {
+	pathProject := fmt.Sprintf("%s/Documents/code", home)
+	if err := filepath.WalkDir(pathProject, func(path string, d fs.DirEntry, err error) error {
 		if d.IsDir() && prj.Ignore(path) {
 			return filepath.SkipDir
 		}
@@ -62,9 +63,8 @@ func (prj *projectsData) Output() []string {
 }
 
 func main() {
-	var (
-		projects openProject = &projectsData{}
-	)
+	var projects openProject = &projectsData{}
+	
 	if err := projects.Read(); err != nil {
 		fmt.Fprintf(os.Stderr, "error: [%v]", err)
 		os.Exit(1)

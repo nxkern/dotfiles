@@ -21,6 +21,10 @@
       pkgs.intel-vaapi-driver
     ];
   };
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
   boot.loader.grub.enable = true;
   boot.loader.grub.efiSupport = true;
   boot.loader.grub.efiInstallAsRemovable = true;
@@ -80,6 +84,8 @@
   #   windowManager.qtile.enable = true;
   # };
   services.displayManager.ly.enable = true;
+  services.tailscale.enable = true;
+  services.blueman.enable = true;
 
   users.users.nxus = {
     isNormalUser = true;
@@ -108,6 +114,7 @@
     pkgs.podman-tui
     pkgs.podman-compose
     pkgs.cloudflared
+    pkgs.pcmanfm
   ];
   virtualisation = {
     libvirtd = {

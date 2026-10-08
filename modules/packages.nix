@@ -8,6 +8,7 @@
     pkgs.nixpkgs-fmt
     pkgs.gcc
     pkgs-unstable.go
+    pkgs-unstable.gopls
     pkgs.spotify
     pkgs.libnotify
     pkgs.grim
@@ -35,12 +36,13 @@
     pkgs.obsidian
     pkgs.catimg
     pkgs.gotop
-    pkgs.opencode
+    pkgs-unstable.opencode
     pkgs.wf-recorder
     pkgs.calcurse
     pkgs.sops
     pkgs.ssh-to-age
     pkgs-unstable.discord
     pkgs.networkmanager_dmenu
+    pkgs.tailscale
   ];
 }
