@@ -36,7 +36,6 @@
     pkgs.obsidian
     pkgs.catimg
     pkgs.gotop
-    pkgs-unstable.opencode
     pkgs.wf-recorder
     pkgs.calcurse
     pkgs.sops
@@ -44,5 +43,6 @@
     pkgs-unstable.discord
     pkgs.networkmanager_dmenu
     pkgs.tailscale
+    pkgs-unstable.inkscape
   ];
 }
