@@ -38,6 +38,7 @@
     firewall.allowedTCPPorts = [ 3000 ];
     firewall.checkReversePath = false;
   };
+  services.cloudflare-warp.enable = true;
 
   sops = {
     defaultSopsFile = ./secrets/secrets.yaml;
@@ -148,6 +149,7 @@
       "obsidian"
       "symbola"
       "discord"
+      "cloudflare-warp"
     ];
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {
