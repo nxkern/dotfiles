@@ -150,6 +150,7 @@
       "symbola"
       "discord"
       "cloudflare-warp"
+      "terraform"
     ];
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {

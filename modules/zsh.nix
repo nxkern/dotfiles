@@ -11,6 +11,8 @@
       rebuild = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#nxvoid";
       v = "nvim";
       unfetch = "unfetch -pkg=nix";
+      generation-list = "sudo nix-env --list-generations --profile /nix/var/nix/profiles/system";
+      generation-clear = "sudo nix-env --delete-generations +5 --profile /nix/var/nix/profiles/system";
     };
     history.size = 10000;
     oh-my-zsh = {

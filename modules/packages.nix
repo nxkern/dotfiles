@@ -37,12 +37,11 @@
     pkgs.catimg
     pkgs.gotop
     pkgs.wf-recorder
-    pkgs.calcurse
     pkgs.sops
     pkgs.ssh-to-age
     pkgs-unstable.discord
     pkgs.networkmanager_dmenu
-    pkgs.tailscale
-    pkgs-unstable.inkscape
+    pkgs.dbeaver-bin
+    pkgs.terraform
   ];
 }
