@@ -43,5 +43,6 @@
     pkgs.networkmanager_dmenu
     pkgs.dbeaver-bin
     pkgs.terraform
+    pkgs-unstable.gemini-cli
   ];
 }

@@ -85,7 +85,6 @@
   #   windowManager.qtile.enable = true;
   # };
   services.displayManager.ly.enable = true;
-  services.tailscale.enable = true;
   services.blueman.enable = true;
 
   users.users.nxus = {
@@ -93,13 +92,14 @@
     extraGroups = [
       "wheel"
       "libvirtd"
+      "docker"
     ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       tree
     ];
     shell = pkgs.zsh;
   };
-
+  virtualisation.docker.enable = true;
   programs.firefox.enable = true;
   programs.zsh.enable = true;
 
@@ -116,6 +116,7 @@
     pkgs.podman-compose
     pkgs.cloudflared
     pkgs.pcmanfm
+    pkgs.netcat-openbsd
   ];
   virtualisation = {
     libvirtd = {
@@ -123,7 +124,7 @@
     };
     podman = {
       enable = true;
-      dockerCompat = true;
+      dockerCompat = false;
       defaultNetwork.settings.dns_enabled = true;
     };
   };
