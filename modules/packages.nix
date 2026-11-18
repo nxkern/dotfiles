@@ -32,7 +32,7 @@
     pkgs.unzip
     pkgs-unstable.wooz
     pkgs.easyeffects
-    pkgs.swaylock-effects
+    pkgs.gtklock
     pkgs.obsidian
     pkgs.catimg
     pkgs.gotop

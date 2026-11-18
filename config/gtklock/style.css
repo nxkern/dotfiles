@@ -1,0 +1,31 @@
+window {
+    background-image: url("/home/nxus/nixos-dotfiles/config/sway/wallpapers/linux.png");
+    background-size: cover;
+    background-position: center;
+}
+
+#input-box {
+    background-color: rgba(26, 27, 38, 0.8);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(122, 162, 247, 0.3);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+#input {
+    background-color: rgba(41, 42, 60, 0.5);
+    color: #c0caf5;
+    border: 1px solid rgba(122, 162, 247, 0.5);
+    border-radius: 8px;
+    padding: 10px;
+}
+
+#input:focus {
+    border: 1px solid #7aa2f7;
+}
+
+#label {
+    color: #c0caf5;
+    font-size: 14px;
+    margin-bottom: 10px;
+}

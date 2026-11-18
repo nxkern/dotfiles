@@ -14,7 +14,7 @@
     ./zoxide.nix
     ./appearance.nix
     ./firefox.nix
-    ./swaylock.nix
+    ./gtklock.nix
     ./fuzzel.nix
     ./sops.nix
     ./waybar.nix
