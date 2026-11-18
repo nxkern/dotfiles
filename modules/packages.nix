@@ -32,7 +32,6 @@
     pkgs.unzip
     pkgs-unstable.wooz
     pkgs.easyeffects
-    pkgs.gtklock
     pkgs.obsidian
     pkgs.catimg
     pkgs.gotop
@@ -44,5 +43,8 @@
     pkgs.dbeaver-bin
     pkgs.terraform
     pkgs-unstable.gemini-cli
+    pkgs.playerctl
+    pkgs.iw
+    pkgs.bluez
   ];
 }

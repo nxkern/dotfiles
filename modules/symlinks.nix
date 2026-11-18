@@ -7,7 +7,8 @@ let
     kitty = "kitty";
     sway = "sway";
     mako = "mako";
-    swaylock = "swaylock";
+    hypr = "hypr";
+    hyprlock = "hyprlock";
   };
 in
 {

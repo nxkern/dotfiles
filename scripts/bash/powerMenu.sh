@@ -4,7 +4,7 @@ SELECTION="$(printf "1 - Lock\n2 - Suspend\n3 - Log out\n4 - Reboot\n5 - Shutdow
 
 case $SELECTION in
 	*"Lock")
-		gtklock;;
+		hyprlock;;
 	*"Suspend")
 		systemctl suspend;;
 	*"Log out")

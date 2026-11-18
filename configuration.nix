@@ -117,6 +117,7 @@
     pkgs.cloudflared
     pkgs.pcmanfm
     pkgs.netcat-openbsd
+    (lib.hiPrio pkgs.procps)
   ];
   virtualisation = {
     libvirtd = {
@@ -197,6 +198,7 @@
     options = "grp:win_space_toggle";
   };
 
+  programs.hyprlock.enable = true;
   documentation.man.enable = true;
   documentation.dev.enable = true;
   system.stateVersion = "25.11";
