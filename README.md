@@ -6,7 +6,7 @@ an elitist, no-rust-fanboy nixos configuration.
 
 ![](https://i.imgur.com/8iC2D9C.png)
 
-![](https://i.imgur.com/omAmnAX.png)
+![](https://imgur.com/a/MRB9xrX.png)
 
 ---
 
