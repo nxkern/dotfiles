@@ -46,5 +46,7 @@
     pkgs.playerctl
     pkgs.iw
     pkgs.bluez
+    pkgs.gh
+    pkgs.rclone
   ];
 }

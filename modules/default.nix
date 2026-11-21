@@ -18,5 +18,6 @@
     ./sops.nix
     ./waybar.nix
     ./gnupg.nix
+    ./vscode.nix
   ];
 }

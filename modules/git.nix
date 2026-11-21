@@ -9,7 +9,7 @@
     enable = true;
     settings = {
       user.name = "Nxus";
-      user.email = "nxusdev@protonmail.com";
+      user.email = "kevinmarcano0921@gmail.com";
     };
     signing = {
       format = "openpgp";

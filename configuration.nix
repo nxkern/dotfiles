@@ -110,7 +110,6 @@
     pkgs.kitty
     pkgs.pavucontrol
     pkgs.qemu
-    pkgs.direnv
     pkgs.dive
     pkgs.podman-tui
     pkgs.podman-compose
@@ -134,6 +133,13 @@
   };
   programs.direnv = {
     enable = true;
+    silent = true;
+    nix-direnv.enable = true;
+    settings = {
+      global = {
+        hide_env_diff = true;
+      };
+    };
   };
   environment.sessionVariables = {
     GOPATH = "$HOME/go";
