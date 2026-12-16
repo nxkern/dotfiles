@@ -48,5 +48,7 @@
     pkgs.bluez
     pkgs.gh
     pkgs.rclone
+    pkgs.satty
+    pkgs-unstable.opencode
   ];
 }

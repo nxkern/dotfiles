@@ -25,6 +25,10 @@
     enable = true;
     powerOnBoot = true;
   };
+  security.pam.services = {
+      ly.enableGnomeKeyring = true;
+      login.enableGnomeKeyring = true;
+  };
   boot.loader.grub.enable = true;
   boot.loader.grub.efiSupport = true;
   boot.loader.grub.efiInstallAsRemovable = true;
@@ -159,6 +163,7 @@
       "discord"
       "cloudflare-warp"
       "terraform"
+      "vscode"
     ];
   services.gnome.gnome-keyring.enable = true;
   programs.sway = {
@@ -206,6 +211,7 @@
 
   programs.hyprlock.enable = true;
   documentation.man.enable = true;
+
   documentation.dev.enable = true;
   system.stateVersion = "25.11";
 }
