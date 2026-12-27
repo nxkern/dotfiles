@@ -64,7 +64,7 @@ func (prj *projectsData) Output() []string {
 
 func main() {
 	var projects openProject = &projectsData{}
-	
+
 	if err := projects.Read(); err != nil {
 		fmt.Fprintf(os.Stderr, "error: [%v]", err)
 		os.Exit(1)
@@ -80,7 +80,7 @@ func main() {
 	cmd.Stdout = &out
 	err := cmd.Run()
 	if err != nil {
-		return 
+		return
 	}
 	selected := strings.TrimSpace(out.String())
 	if selected == "" {
@@ -100,7 +100,12 @@ func main() {
 		fmt.Fprintf(os.Stderr, "Error:'%s'", selected)
 		os.Exit(1)
 	}
-	cmdKitty := exec.Command("kitty", "--directory", targetDir)
+	shell := os.Getenv("SHELL")
+	if shell == "" {
+		shell = "/bin/sh"
+	}
+
+	cmdKitty := exec.Command("kitty", "--app-id", "kitty-project", "--directory", targetDir, shell, "-ic", "nvim; exec "+shell)
 	cmdKitty.Stderr = os.Stderr
 	cmdKitty.Stdout = os.Stdout
 	if err = cmdKitty.Start(); err != nil {

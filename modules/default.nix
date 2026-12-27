@@ -19,5 +19,6 @@
     ./waybar.nix
     ./gnupg.nix
     ./vscode.nix
+    ./macht.nix
   ];
 }

@@ -8,8 +8,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
-        url = "github:Mic92/sops-nix";
-        inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    macht = {
+      url = "github:fmtracker/macht";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
   outputs =
@@ -32,7 +36,7 @@
 
     {
       nixosConfigurations.nxvoid = nixpkgs.lib.nixosSystem {
-        specialArgs = { inherit pkgs-unstable sops-nix;};
+        specialArgs = { inherit pkgs-unstable sops-nix; };
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
@@ -42,7 +46,7 @@
               useUserPackages = true;
               users.nxus = import ./home.nix;
               backupFileExtension = "backup";
-              extraSpecialArgs = { inherit pkgs-unstable sops-nix; };
+              extraSpecialArgs = { inherit inputs pkgs-unstable sops-nix; };
             };
           }
         ];
